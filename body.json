@@ -1,0 +1,15 @@
+{
+  "contents": [
+    {
+      "parts": [
+        {
+          "text": "You are a master acoustic engineer. I have recorded a frequency response sweep in a room. Here are the relative peak volume levels (0-100 scale) recorded at specific frequency bands during the sweep:\n- 60 Hz (Sub Bass): 80\n- 250 Hz (Low Mid/Mud): 50\n- 1000 Hz (Midrange): 60\n- 4000 Hz (Presence): 40\n- 10000 Hz (Air/Highs): 30\n\nAnalyze these levels to find anomalies. Suggest a corrective Parametric EQ profile to flatten the room response. Provide 5 EQ points matching the bands above. Gain should be between -12dB and +12dB. Q value usually between 0.5 and 2.0.\n\nYou MUST return your response ONLY as a raw JSON object with the following schema:\n{\n  \"profile\": [\n    { \"freq\": 60, \"gain\": 0, \"q\": 1.0, \"label\": \"Sub Bass\" },\n    { \"freq\": 250, \"gain\": 0, \"q\": 1.0, \"label\": \"Mud Area\" },\n    { \"freq\": 1000, \"gain\": 0, \"q\": 1.0, \"label\": \"Midrange\" },\n    { \"freq\": 4000, \"gain\": 0, \"q\": 1.0, \"label\": \"Presence\" },\n    { \"freq\": 10000, \"gain\": 0, \"q\": 1.0, \"label\": \"Air\" }\n  ],\n  \"insight\": \"A 2-sentence explanation of what you found and why you made these EQ choices.\"\n}"
+        }
+      ]
+    }
+  ],
+  "generationConfig": {
+    "responseMimeType": "application/json",
+    "temperature": 0.2
+  }
+}

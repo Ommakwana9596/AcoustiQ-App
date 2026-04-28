@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Audio Calibration</title>
+    <meta name="description" content="AI-powered dynamic room audio calibration for high-fidelity sound.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>AcoustiQ</h1>
+            <p class="subtitle">AI-Powered Room Calibration</p>
+        </header>
+
+        <main>
+            <section class="calibration-panel glass-panel">
+                <div class="status-indicator">
+                    <span class="dot" id="status-dot"></span>
+                    <span id="status-text">Ready to Calibrate</span>
+                </div>
+                
+                <div class="api-key-container">
+                    <input type="password" id="api-key-input" placeholder="Enter Google AI Studio API Key..." autocomplete="off">
+                    <button id="save-key-btn" class="secondary-btn small-btn">Save</button>
+                </div>
+                
+                <div class="visualizer-container">
+                    <canvas id="audio-visualizer"></canvas>
+                    <div class="overlay-text" id="visualizer-overlay">Press Start to Begin Analysis</div>
+                </div>
+
+                <div class="controls">
+                    <button id="start-btn" class="primary-btn">Start Calibration</button>
+                    <button id="demo-btn" class="secondary-btn" disabled>Test EQ Demo</button>
+                </div>
+            </section>
+
+            <section class="results-panel glass-panel hidden" id="results-panel">
+                <h2>Acoustic Profile Analysis</h2>
+                <div class="results-content">
+                    <div class="chart-container">
+                        <!-- We will draw a simple bar chart of the EQ recommendations here -->
+                        <canvas id="eq-chart"></canvas>
+                    </div>
+                    <div class="recommendations">
+                        <h3>Recommended Receiver Settings</h3>
+                        <ul id="eq-list">
+                            <!-- Populated dynamically -->
+                        </ul>
+                        <div class="ai-insight">
+                            <strong>AI Insight:</strong>
+                            <p id="ai-insight-text">Analyzing...</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
